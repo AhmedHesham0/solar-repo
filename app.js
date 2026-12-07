@@ -8,7 +8,7 @@ const cors = require('cors')
 
 
 app.use(bodyParser.json());
-app.use(express.static(path.join(__dirname, '/')));
+app.use(express.static(path.join(__dirname, '/'), { index: false }));
 app.use(cors())
 
 mongoose.connect('mongodb+srv://supercluster.d83jj.mongodb.net/superData', {

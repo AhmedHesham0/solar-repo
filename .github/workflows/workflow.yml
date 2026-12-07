@@ -42,3 +42,22 @@ jobs:
         with:
           name: test-results
           path: test-results.xml
+
+  code-coverage:
+    name: coverage
+    needs: unit-testing
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: install npm
+        run: npm install
+
+      - name: run coverage
+        run: npm run coverage

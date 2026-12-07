@@ -152,6 +152,17 @@ describe('Planets API Suite', () => {
 //Use below test case to achieve coverage
 describe('Testing Other Endpoints', () => {
 
+    describe('it should fetch Root Page', () => {
+        it('it should fetch the index.html page', (done) => {
+          chai.request(server)
+              .get('/')
+              .end((err, res) => {
+                    res.should.have.status(200);
+                done();
+              });
+        });
+    });
+
     describe('it should fetch OS Details', () => {
         it('it should fetch OS details', (done) => {
           chai.request(server)
